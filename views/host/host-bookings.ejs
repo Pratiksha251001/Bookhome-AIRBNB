@@ -1,0 +1,58 @@
+<%- include('../partials/head') %>
+  </head>
+  <body>
+    <%- include('../partials/nav') %>
+    <main class="container mx-auto bg-white shadow-lg rounded-lg p-8 mt-10 max-w-6xl">
+      <h2 class="text-3xl text-red-500 font-bold text-center mb-6">Manage Bookings</h2>
+      
+      <% if (bookings.length > 0) { %>
+        <div class="flex flex-wrap justify-center gap-6">
+          <% bookings.forEach(booking => { %>
+            <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition duration-300 w-full max-w-sm">
+              <img src="<%= booking.home.photo %>" alt="<%= booking.home.houseName %>" class="w-full h-48 object-cover">
+              <div class="p-4">
+                <div class="flex justify-between items-start mb-2">
+                  <h3 class="text-xl font-semibold text-gray-800"><%= booking.home.houseName %></h3>
+                  <span class="px-2 py-1 bg-sand-100 text-brand-800 text-xs font-bold rounded">
+                    <% if (booking.paymentStatus === 'demo_completed') { %>
+                      Demo only — no charge
+                    <% } else if (booking.paymentStatus === 'pay_on_arrival') { %>
+                      Pay on arrival
+                    <% } else { %>
+                      <%= booking.paymentMethod === 'offline' ? 'Pay on arrival' : 'Payment unverified' %>
+                    <% } %>
+                  </span>
+                </div>
+                <p class="text-gray-600 mb-4 text-sm"><%= booking.home.location %></p>
+                
+                <div class="space-y-2 border-t pt-4">
+                  <div class="flex justify-between text-sm">
+                    <span class="text-gray-400 font-medium">Guest:</span>
+                    <span class="font-semibold text-gray-700"><%= booking.user.firstName %> <%= booking.user.lastName %></span>
+                  </div>
+                  <div class="flex justify-between text-sm">
+                    <span class="text-gray-400">From:</span>
+                    <span class="font-semibold text-gray-700"><%= booking.startDate.toDateString() %></span>
+                  </div>
+                  <div class="flex justify-between text-sm">
+                    <span class="text-gray-400">To:</span>
+                    <span class="font-semibold text-gray-700"><%= booking.endDate.toDateString() %></span>
+                  </div>
+                  <div class="flex justify-between items-center mt-4 pt-2 border-t">
+                    <span class="text-red-500 font-bold text-lg">Booking total:</span>
+                    <span class="text-red-500 font-bold text-xl">₹ <%= booking.totalPrice %></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+      <% } else { %>
+        <div class="text-center py-20">
+          <p class="text-2xl text-gray-500">No bookings for your homes yet!</p>
+        </div>
+      <% } %>
+    </main>
+    <%- include('../partials/footer') %>
+  </body>
+</html>

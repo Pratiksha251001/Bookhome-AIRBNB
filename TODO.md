@@ -1,0 +1,1 @@
+# TODO Steps for Book Now → Booked Button Fix\n\n1. ✅ Plan approved\n2. ✅ Edited controller\n3. ✅ Tested (server restarted, change deployed)\n4. ✅ Task complete - button now shows 'Booked' immediately after booking confirmation on detail page.
